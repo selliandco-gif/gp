@@ -1,0 +1,1846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gnanaprakasam and Co | Chartered Accountants | Chennai</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --navy: #0f2546;
+  --navy-light: #1a3a6e;
+  --navy-mid: #162d56;
+  --gold: #b89450;
+  --gold-light: #d4af6e;
+  --gold-pale: #f5edd8;
+  --cream: #f9f6f0;
+  --cream2: #f2ede4;
+  --white: #ffffff;
+  --text-dark: #1a1a2e;
+  --text-muted: #5a6480;
+  --text-light: #8a90a2;
+  --border: #e2ddd5;
+  --border-dark: #c8c0b0;
+  --success: #1a6e3c;
+  --success-bg: #e8f5ee;
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'Source Sans 3', sans-serif; color: var(--text-dark); background: var(--white); line-height: 1.7; font-size: 15px; }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+/* ── TOP BAR ── */
+.topbar {
+  background: var(--navy);
+  padding: 7px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  border-bottom: 1px solid rgba(184,148,80,0.2);
+}
+.topbar-left { color: rgba(255,255,255,0.6); display: flex; gap: 20px; }
+.topbar-right { display: flex; gap: 16px; }
+.topbar-right a { color: var(--gold-light); text-decoration: none; font-size: 11.5px; letter-spacing: 0.04em; transition: color 0.2s; }
+.topbar-right a:hover { color: var(--white); }
+.topbar-sep { color: rgba(255,255,255,0.2); }
+
+/* ── NAV ── */
+nav {
+  background: var(--white);
+  padding: 0 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 20px rgba(15,37,70,0.08);
+}
+.logo { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+.logo-emblem {
+  width: 44px; height: 44px;
+  background: var(--navy);
+  border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.logo-emblem svg { width: 26px; height: 26px; }
+.logo-text { display: flex; flex-direction: column; }
+.logo-name { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 700; color: var(--navy); letter-spacing: 0.02em; line-height: 1.2; }
+.logo-tag { font-size: 10px; color: var(--gold); letter-spacing: 0.14em; text-transform: uppercase; margin-top: 1px; font-weight: 500; }
+.nav-links { display: flex; gap: 4px; list-style: none; }
+.nav-links > li { position: relative; }
+.nav-links > li > a {
+  color: var(--text-dark); text-decoration: none; font-size: 13.5px; font-weight: 500;
+  padding: 8px 14px; border-radius: 4px; display: block; transition: all 0.2s;
+  letter-spacing: 0.02em;
+}
+.nav-links > li > a:hover, .nav-links > li > a.active { color: var(--navy); background: var(--cream); }
+.has-dropdown:hover .dropdown { display: block; }
+.dropdown {
+  display: none;
+  position: absolute;
+  top: 100%; left: 0;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  min-width: 200px;
+  box-shadow: 0 8px 32px rgba(15,37,70,0.12);
+  z-index: 300;
+  overflow: hidden;
+}
+.dropdown a {
+  display: block; padding: 10px 18px;
+  font-size: 13px; color: var(--text-dark); text-decoration: none;
+  border-bottom: 1px solid var(--border); transition: background 0.15s;
+}
+.dropdown a:last-child { border-bottom: none; }
+.dropdown a:hover { background: var(--cream); color: var(--navy); }
+.nav-cta {
+  background: var(--navy); color: var(--white);
+  padding: 10px 24px; border-radius: 4px;
+  font-size: 13px; font-weight: 600; text-decoration: none;
+  letter-spacing: 0.04em; transition: background 0.2s; white-space: nowrap;
+}
+.nav-cta:hover { background: var(--navy-light); }
+
+/* ── HERO ── */
+.hero {
+  background: var(--navy);
+  padding: 100px 48px 90px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg-pattern {
+  position: absolute; inset: 0;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(184,148,80,0.03) 0px, rgba(184,148,80,0.03) 1px, transparent 1px, transparent 40px),
+    repeating-linear-gradient(-45deg, rgba(184,148,80,0.03) 0px, rgba(184,148,80,0.03) 1px, transparent 1px, transparent 40px);
+}
+.hero-circle1 { position: absolute; top: -80px; right: -80px; width: 500px; height: 500px; border-radius: 50%; border: 1px solid rgba(184,148,80,0.12); }
+.hero-circle2 { position: absolute; top: -30px; right: -30px; width: 320px; height: 320px; border-radius: 50%; border: 1px solid rgba(184,148,80,0.08); }
+.hero-circle3 { position: absolute; bottom: -100px; left: 60%; width: 240px; height: 240px; border-radius: 50%; border: 1px solid rgba(184,148,80,0.07); }
+.hero-inner { max-width: 760px; position: relative; z-index: 1; }
+.hero-eyebrow {
+  font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--gold); font-weight: 600; margin-bottom: 22px;
+  display: flex; align-items: center; gap: 10px;
+}
+.hero-eyebrow::after { content: ''; display: block; width: 32px; height: 1px; background: var(--gold); }
+.hero-title { font-family: 'Playfair Display', serif; font-size: 54px; font-weight: 700; color: var(--white); line-height: 1.14; margin-bottom: 26px; }
+.hero-title em { color: var(--gold-light); font-style: italic; }
+.hero-desc { font-size: 17px; color: rgba(255,255,255,0.68); line-height: 1.78; margin-bottom: 40px; max-width: 580px; font-weight: 300; }
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 64px; }
+.btn-gold { background: var(--gold); color: var(--navy); padding: 14px 32px; border-radius: 4px; font-size: 14px; font-weight: 600; text-decoration: none; letter-spacing: 0.05em; transition: all 0.2s; }
+.btn-gold:hover { background: var(--gold-light); }
+.btn-ghost { border: 1px solid rgba(255,255,255,0.28); color: var(--white); padding: 14px 32px; border-radius: 4px; font-size: 14px; font-weight: 400; text-decoration: none; transition: all 0.2s; }
+.btn-ghost:hover { border-color: rgba(255,255,255,0.6); background: rgba(255,255,255,0.06); }
+.hero-stats { display: flex; gap: 0; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 44px; }
+.stat-item { flex: 1; padding-right: 32px; border-right: 1px solid rgba(255,255,255,0.1); margin-right: 32px; }
+.stat-item:last-child { border-right: none; margin-right: 0; }
+.stat-num { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 700; color: var(--gold-light); line-height: 1; }
+.stat-label { font-size: 12px; color: rgba(255,255,255,0.45); margin-top: 5px; letter-spacing: 0.06em; text-transform: uppercase; }
+
+/* ── SECTION COMMONS ── */
+.section { padding: 80px 48px; }
+.section-sm { padding: 56px 48px; }
+.section-dark { background: var(--navy); }
+.section-cream { background: var(--cream); }
+.section-cream2 { background: var(--cream2); }
+.section-white { background: var(--white); }
+.section-head { margin-bottom: 52px; }
+.section-head.center { text-align: center; }
+.eyebrow { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+.eyebrow.center { justify-content: center; }
+.eyebrow::after { content: ''; display: block; width: 28px; height: 1px; background: var(--gold); }
+.eyebrow.center::before { content: ''; display: block; width: 28px; height: 1px; background: var(--gold); }
+.section-title { font-family: 'Playfair Display', serif; font-size: 34px; font-weight: 600; color: var(--navy); line-height: 1.25; }
+.section-title.white { color: var(--white); }
+.section-sub { font-size: 16px; color: var(--text-muted); margin-top: 14px; max-width: 620px; font-weight: 300; line-height: 1.75; }
+.section-sub.center { margin: 14px auto 0; text-align: center; }
+.gold-rule { width: 48px; height: 2px; background: var(--gold); margin: 20px 0; }
+.gold-rule.center { margin: 20px auto; }
+
+/* ── SERVICES ── */
+.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.service-card { background: var(--white); padding: 36px 28px; transition: background 0.2s; position: relative; }
+.service-card:hover { background: var(--cream); }
+.service-card::after { content: ''; position: absolute; bottom: 0; left: 28px; right: 28px; height: 2px; background: var(--gold); transform: scaleX(0); transition: transform 0.3s; }
+.service-card:hover::after { transform: scaleX(1); }
+.svc-icon { width: 48px; height: 48px; background: var(--navy); border-radius: 6px; margin-bottom: 20px; display: flex; align-items: center; justify-content: center; }
+.svc-icon svg { width: 24px; height: 24px; fill: none; stroke: var(--gold); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.svc-title { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 600; color: var(--navy); margin-bottom: 10px; }
+.svc-desc { font-size: 13.5px; color: var(--text-muted); line-height: 1.68; font-weight: 300; margin-bottom: 16px; }
+.svc-list { list-style: none; }
+.svc-list li { font-size: 12.5px; color: var(--text-muted); padding: 3px 0 3px 16px; position: relative; }
+.svc-list li::before { content: '›'; position: absolute; left: 0; color: var(--gold); font-weight: 600; }
+
+/* ── GOV LINKS ── */
+.gov-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.gov-card {
+  background: var(--white); border: 1px solid var(--border); border-radius: 6px;
+  padding: 20px 18px; text-decoration: none; transition: all 0.2s;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.gov-card:hover { border-color: var(--gold); background: var(--gold-pale); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(184,148,80,0.15); }
+.gov-cat { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+.gov-name { font-size: 13.5px; font-weight: 600; color: var(--navy); line-height: 1.3; }
+.gov-url { font-size: 11px; color: var(--text-light); }
+.gov-card:hover .gov-url { color: var(--gold); }
+.gov-arrow { font-size: 16px; color: var(--gold); margin-top: 4px; }
+
+/* ── KNOWLEDGE HUB ── */
+.tabs { display: flex; gap: 4px; margin-bottom: 32px; flex-wrap: wrap; }
+.tab-btn {
+  padding: 9px 20px; border-radius: 4px; font-size: 13px; font-weight: 500;
+  border: 1px solid var(--border); background: var(--white); color: var(--text-muted);
+  cursor: pointer; transition: all 0.2s; letter-spacing: 0.03em;
+}
+.tab-btn.active { background: var(--navy); color: var(--white); border-color: var(--navy); }
+.tab-btn:hover:not(.active) { border-color: var(--gold); color: var(--navy); background: var(--gold-pale); }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+.articles-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.article-card {
+  background: var(--white); border: 1px solid var(--border); border-radius: 6px;
+  padding: 24px; transition: all 0.2s;
+}
+.article-card:hover { border-color: var(--gold); box-shadow: 0 4px 16px rgba(184,148,80,0.12); }
+.art-tag { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 10px; }
+.art-title { font-family: 'Playfair Display', serif; font-size: 15.5px; font-weight: 600; color: var(--navy); line-height: 1.35; margin-bottom: 10px; }
+.art-body { font-size: 13px; color: var(--text-muted); line-height: 1.68; font-weight: 300; }
+.art-body p { margin-bottom: 8px; }
+.art-body ul { padding-left: 16px; }
+.art-body li { margin-bottom: 4px; }
+.art-body strong { color: var(--text-dark); font-weight: 600; }
+.art-footer { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+.art-date { font-size: 11px; color: var(--text-light); }
+.art-read { font-size: 11.5px; color: var(--gold); font-weight: 600; letter-spacing: 0.04em; }
+
+/* ── WHY US ── */
+.why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.why-card { border: 1px solid rgba(184,148,80,0.22); border-radius: 6px; padding: 30px 24px; transition: border-color 0.2s; }
+.why-card:hover { border-color: rgba(184,148,80,0.55); }
+.why-num { font-family: 'Playfair Display', serif; font-size: 40px; font-weight: 700; color: rgba(184,148,80,0.22); line-height: 1; margin-bottom: 14px; }
+.why-title { font-size: 14.5px; font-weight: 600; color: var(--white); margin-bottom: 8px; }
+.why-text { font-size: 13px; color: rgba(255,255,255,0.52); line-height: 1.68; font-weight: 300; }
+
+/* ── TEAM ── */
+.team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.team-card { background: var(--white); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.team-avatar { height: 8px; background: var(--navy); }
+.team-body { padding: 24px; }
+.team-initials { width: 56px; height: 56px; background: var(--navy); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 600; color: var(--gold-light); margin-bottom: 14px; }
+.team-name { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 600; color: var(--navy); }
+.team-role { font-size: 12px; color: var(--gold); letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; margin: 4px 0 12px; }
+.team-bio { font-size: 13px; color: var(--text-muted); line-height: 1.65; font-weight: 300; }
+
+/* ── TESTIMONIALS ── */
+.testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.testi-card { background: var(--white); border: 1px solid var(--border); border-radius: 6px; padding: 28px; }
+.testi-stars { color: var(--gold); font-size: 14px; letter-spacing: 2px; margin-bottom: 14px; }
+.testi-text { font-size: 14px; color: var(--text-dark); line-height: 1.72; font-style: italic; font-weight: 300; margin-bottom: 18px; }
+.testi-author { display: flex; align-items: center; gap: 12px; }
+.testi-avatar { width: 38px; height: 38px; background: var(--navy); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; color: var(--gold-light); font-family: 'Playfair Display', serif; }
+.testi-name { font-size: 13.5px; font-weight: 600; color: var(--navy); }
+.testi-company { font-size: 11.5px; color: var(--text-muted); }
+
+/* ── CONTACT ── */
+.contact-layout { display: grid; grid-template-columns: 1fr 1.4fr; gap: 40px; }
+.contact-info { display: flex; flex-direction: column; gap: 20px; }
+.contact-block { background: var(--white); border: 1px solid var(--border); border-radius: 6px; padding: 24px; }
+.contact-block-title { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 16px; }
+.contact-row { display: flex; gap: 12px; margin-bottom: 14px; align-items: flex-start; }
+.contact-row:last-child { margin-bottom: 0; }
+.c-icon { width: 32px; height: 32px; background: var(--navy); border-radius: 4px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.c-icon svg { width: 15px; height: 15px; fill: none; stroke: var(--gold); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.c-label { font-size: 11px; color: var(--text-light); letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 2px; }
+.c-value { font-size: 14px; color: var(--text-dark); font-weight: 500; }
+.c-value a { color: var(--navy); text-decoration: none; }
+.c-value a:hover { color: var(--gold); }
+.contact-form { background: var(--white); border: 1px solid var(--border); border-radius: 6px; padding: 32px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.form-group { margin-bottom: 16px; }
+.form-label { display: block; font-size: 11px; color: var(--text-muted); margin-bottom: 6px; letter-spacing: 0.07em; text-transform: uppercase; font-weight: 500; }
+.form-input {
+  width: 100%; padding: 10px 14px;
+  border: 1px solid var(--border); border-radius: 4px;
+  font-size: 14px; font-family: 'Source Sans 3', sans-serif;
+  color: var(--text-dark); background: var(--white); outline: none;
+  transition: border-color 0.2s;
+}
+.form-input:focus { border-color: var(--gold); }
+.form-input::placeholder { color: var(--text-light); }
+textarea.form-input { height: 110px; resize: none; }
+select.form-input { cursor: pointer; }
+.form-submit {
+  background: var(--navy); color: var(--white); border: none;
+  padding: 13px 32px; font-size: 14px; font-weight: 600; border-radius: 4px;
+  cursor: pointer; font-family: 'Source Sans 3', sans-serif;
+  letter-spacing: 0.05em; transition: background 0.2s; width: 100%;
+}
+.form-submit:hover { background: var(--navy-light); }
+
+/* ── FOOTER ── */
+footer { background: var(--text-dark); color: rgba(255,255,255,0.6); }
+.footer-main { padding: 60px 48px 40px; display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 40px; }
+.footer-brand .logo-name { color: var(--white); font-size: 17px; }
+.footer-brand .logo-tag { color: var(--gold); }
+.footer-tagline { font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.7; margin-top: 14px; font-weight: 300; max-width: 240px; }
+.footer-contact-item { font-size: 13px; margin-top: 10px; color: rgba(255,255,255,0.55); }
+.footer-contact-item a { color: var(--gold-light); text-decoration: none; }
+.footer-contact-item a:hover { color: var(--white); }
+.footer-col-title { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 16px; }
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.footer-links a { font-size: 13px; color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.2s; }
+.footer-links a:hover { color: var(--gold-light); }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding: 20px 48px; display: flex; justify-content: space-between; align-items: center; }
+.footer-copy { font-size: 12px; color: rgba(255,255,255,0.35); }
+.footer-right { font-size: 12px; color: var(--gold); }
+.footer-disclaimer { font-size: 11px; color: rgba(255,255,255,0.25); text-align: center; padding: 0 48px 16px; line-height: 1.6; }
+
+/* ── NOTICE BANNER ── */
+.notice-banner { background: var(--gold-pale); border-bottom: 1px solid var(--border-dark); padding: 10px 48px; display: flex; align-items: center; gap: 12px; }
+.notice-tag { background: var(--gold); color: var(--navy); font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 3px; letter-spacing: 0.08em; text-transform: uppercase; flex-shrink: 0; }
+.notice-text { font-size: 13px; color: var(--text-dark); }
+.notice-text a { color: var(--navy); font-weight: 600; text-decoration: none; }
+.notice-text a:hover { color: var(--gold); }
+
+/* ── BREADCRUMB ── */
+.breadcrumb { background: var(--cream); padding: 12px 48px; border-bottom: 1px solid var(--border); font-size: 12.5px; color: var(--text-muted); }
+.breadcrumb a { color: var(--navy); text-decoration: none; }
+.breadcrumb span { margin: 0 6px; color: var(--text-light); }
+
+/* ── COMPLIANCE CALENDAR ── */
+.cal-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.cal-card { background: var(--white); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+.cal-header { background: var(--navy); padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; }
+.cal-month { font-size: 11px; font-weight: 600; color: var(--gold-light); letter-spacing: 0.08em; text-transform: uppercase; }
+.cal-body { padding: 14px 16px; }
+.cal-item { display: flex; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 12.5px; }
+.cal-item:last-child { border-bottom: none; }
+.cal-date { font-weight: 600; color: var(--gold); min-width: 28px; }
+.cal-desc { color: var(--text-muted); }
+
+/* ── BADGES ── */
+.badge { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.04em; }
+.badge-gst { background: #e8f0fe; color: #1a56b0; }
+.badge-tax { background: #e8f5ee; color: #1a6e3c; }
+.badge-pf { background: #fef3e8; color: #b45309; }
+.badge-esi { background: #fce8e8; color: #991b1b; }
+.badge-comp { background: #f3e8fe; color: #6d28d9; }
+
+/* ── ALERT BOX ── */
+.alert-box { background: var(--gold-pale); border: 1px solid var(--border-dark); border-left: 4px solid var(--gold); border-radius: 4px; padding: 14px 18px; margin-bottom: 20px; font-size: 13px; color: var(--text-dark); }
+.alert-box strong { color: var(--navy); }
+
+/* ── MOBILE MENU TOGGLE ── */
+.nav-toggle { display: none; }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-left">
+    <span>Mon – Sat : 9:00 AM – 6:00 PM IST</span>
+    <span class="topbar-sep">|</span>
+    <span>Chennai, Tamil Nadu, India</span>
+  </div>
+  <div class="topbar-right">
+    <a href="tel:+917010066106">📞 +91 70100 66106</a>
+    <span class="topbar-sep">|</span>
+    <a href="mailto:prakasamandco@yahoo.com">✉ prakasamandco@yahoo.com</a>
+    <span class="topbar-sep">|</span>
+    <a href="https://www.gst.gov.in" target="_blank">GST Portal ↗</a>
+    <a href="https://www.incometax.gov.in" target="_blank">Income Tax ↗</a>
+    <a href="https://www.mca.gov.in" target="_blank">MCA ↗</a>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#home" class="logo">
+    <div class="logo-emblem">
+      <svg viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M13 2L3 7v6c0 5.55 4.3 10.74 10 12 5.7-1.26 10-6.45 10-12V7L13 2z" stroke="#b89450" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M9 13l2.5 2.5L17 10" stroke="#b89450" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="logo-text">
+      <span class="logo-name">Gnanaprakasam and Co.</span>
+      <span class="logo-tag">Chartered Accountants</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li class="has-dropdown">
+      <a href="#services">Services ▾</a>
+      <div class="dropdown">
+        <a href="#services">Audit & Assurance</a>
+        <a href="#services">Direct Taxation</a>
+        <a href="#services">GST Compliance</a>
+        <a href="#services">Company Law & ROC</a>
+        <a href="#services">Financial Advisory</a>
+        <a href="#services">PF & ESI</a>
+        <a href="#services">Accounting & Payroll</a>
+      </div>
+    </li>
+    <li class="has-dropdown">
+      <a href="#knowledge">Resources ▾</a>
+      <div class="dropdown">
+        <a href="#knowledge">GST Notes</a>
+        <a href="#knowledge">Income Tax Guide</a>
+        <a href="#knowledge">PF & ESI</a>
+        <a href="#knowledge">Company Law</a>
+        <a href="#govlinks">Govt. Links</a>
+        <a href="#calendar">Compliance Calendar</a>
+      </div>
+    </li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Free Consultation</a>
+</nav>
+
+<!-- NOTICE BANNER -->
+<div class="notice-banner">
+  <span class="notice-tag">Important</span>
+  <span class="notice-text">
+    ITR filing for AY 2025–26 is open. GST Annual Return (GSTR-9) due 31 Dec 2025. 
+    <a href="#contact">Contact us for timely compliance →</a>
+  </span>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-circle1"></div>
+  <div class="hero-circle2"></div>
+  <div class="hero-circle3"></div>
+  <div class="hero-inner">
+    <p class="hero-eyebrow">Established in Chennai, Tamil Nadu</p>
+    <h1 class="hero-title">Your Trusted Partner in<br><em>Financial Excellence</em></h1>
+    <p class="hero-desc">Gnanaprakasam and Co. delivers full-spectrum chartered accountancy services — from statutory audits and income tax to GST, PF/ESI, and corporate advisory. Over 10 years of trusted service to individuals, SMEs, and corporates across India.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-gold">Schedule Free Consultation</a>
+      <a href="#services" class="btn-ghost">Explore Our Services</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">10+</div>
+        <div class="stat-label">Years of Service</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Clients Served</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">On-Time Compliance</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">₹50Cr+</div>
+        <div class="stat-label">Tax Savings Facilitated</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section section-cream" id="about">
+  <div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;">
+    <div>
+      <p class="eyebrow">About the Firm</p>
+      <h2 class="section-title">A Decade of Integrity,<br>Precision & Trust</h2>
+      <div class="gold-rule"></div>
+      <p style="font-size:15.5px;color:var(--text-muted);line-height:1.82;font-weight:300;margin-bottom:18px;">
+        Founded with a commitment to professional excellence, <strong style="color:var(--text-dark);">Gnanaprakasam and Co., Chartered Accountants</strong> has been a dependable financial partner for businesses and individuals across Tamil Nadu and beyond for over a decade.
+      </p>
+      <p style="font-size:15.5px;color:var(--text-muted);line-height:1.82;font-weight:300;margin-bottom:24px;">
+        Our firm brings together deep expertise in audit, direct and indirect taxation, corporate compliance, and financial advisory — delivered with rigorous professional standards and a personalised approach that larger firms rarely offer.
+      </p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+        <div style="background:var(--white);border:1px solid var(--border);border-radius:6px;padding:16px 18px;">
+          <div style="font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--gold);">ICAI</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:3px;">Member — Institute of Chartered<br>Accountants of India</div>
+        </div>
+        <div style="background:var(--white);border:1px solid var(--border);border-radius:6px;padding:16px 18px;">
+          <div style="font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--gold);">GST</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:3px;">Registered GST Practitioner<br>& Certified Auditor</div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:16px;">
+      <div style="background:var(--navy);border-radius:8px;padding:28px;">
+        <div style="font-family:'Playfair Display',serif;font-size:17px;font-weight:600;color:var(--white);margin-bottom:14px;">Our Core Values</div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;gap:12px;align-items:flex-start;">
+            <div style="width:8px;height:8px;background:var(--gold);border-radius:50%;margin-top:7px;flex-shrink:0;"></div>
+            <div><strong style="color:var(--white);font-size:13.5px;">Integrity</strong><br><span style="font-size:13px;color:rgba(255,255,255,0.52);font-weight:300;">Unwavering ethical standards in every engagement</span></div>
+          </div>
+          <div style="display:flex;gap:12px;align-items:flex-start;">
+            <div style="width:8px;height:8px;background:var(--gold);border-radius:50%;margin-top:7px;flex-shrink:0;"></div>
+            <div><strong style="color:var(--white);font-size:13.5px;">Precision</strong><br><span style="font-size:13px;color:rgba(255,255,255,0.52);font-weight:300;">Meticulous attention to detail in all work</span></div>
+          </div>
+          <div style="display:flex;gap:12px;align-items:flex-start;">
+            <div style="width:8px;height:8px;background:var(--gold);border-radius:50%;margin-top:7px;flex-shrink:0;"></div>
+            <div><strong style="color:var(--white);font-size:13.5px;">Confidentiality</strong><br><span style="font-size:13px;color:rgba(255,255,255,0.52);font-weight:300;">Your financial data is our sacred trust</span></div>
+          </div>
+          <div style="display:flex;gap:12px;align-items:flex-start;">
+            <div style="width:8px;height:8px;background:var(--gold);border-radius:50%;margin-top:7px;flex-shrink:0;"></div>
+            <div><strong style="color:var(--white);font-size:13.5px;">Timeliness</strong><br><span style="font-size:13px;color:rgba(255,255,255,0.52);font-weight:300;">Compliance deadlines are never compromised</span></div>
+          </div>
+        </div>
+      </div>
+      <div style="background:var(--white);border:1px solid var(--border);border-radius:8px;padding:20px 24px;display:flex;gap:20px;">
+        <div style="text-align:center;flex:1;border-right:1px solid var(--border);padding-right:20px;">
+          <div style="font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--navy);">A+</div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">Client Rating</div>
+        </div>
+        <div style="text-align:center;flex:1;border-right:1px solid var(--border);padding-right:20px;">
+          <div style="font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--navy);">10+</div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">Service Areas</div>
+        </div>
+        <div style="text-align:center;flex:1;">
+          <div style="font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--navy);">TN</div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">& Pan India</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section section-white" id="services">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-head center">
+      <p class="eyebrow center">Our Expertise</p>
+      <h2 class="section-title" style="text-align:center;">Comprehensive CA Services</h2>
+      <div class="gold-rule center"></div>
+      <p class="section-sub center">End-to-end financial, compliance, and advisory solutions tailored for individuals, SMEs, and corporates.</p>
+    </div>
+    <div class="services-grid">
+      <!-- Audit -->
+      <div class="service-card">
+        <div class="svc-icon">
+          <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        </div>
+        <div class="svc-title">Audit & Assurance</div>
+        <div class="svc-desc">Independent, thorough audit services ensuring financial transparency and regulatory compliance.</div>
+        <ul class="svc-list">
+          <li>Statutory Audit (Companies Act)</li>
+          <li>Tax Audit u/s 44AB</li>
+          <li>Internal & Management Audit</li>
+          <li>Bank & Stock Audit</li>
+          <li>Concurrent Audit</li>
+          <li>Special Purpose Audits</li>
+        </ul>
+      </div>
+      <!-- Direct Tax -->
+      <div class="service-card">
+        <div class="svc-icon">
+          <svg viewBox="0 0 24 24"><path d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+        </div>
+        <div class="svc-title">Direct Taxation</div>
+        <div class="svc-desc">Comprehensive income tax services from planning to litigation support.</div>
+        <ul class="svc-list">
+          <li>Income Tax Return Filing (ITR)</li>
+          <li>Tax Planning & Advisory</li>
+          <li>TDS/TCS Compliance</li>
+          <li>Assessment & Scrutiny</li>
+          <li>Appeals — CIT(A), ITAT</li>
+          <li>Form 15CA/15CB Certification</li>
+        </ul>
+      </div>
+      <!-- GST -->
+      <div class="service-card">
+        <div class="svc-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+        </div>
+        <div class="svc-title">GST Compliance</div>
+        <div class="svc-desc">Complete GST lifecycle management — registration to annual returns and appeals.</div>
+        <ul class="svc-list">
+          <li>GST Registration & Amendment</li>
+          <li>GSTR-1, 3B, 9 & 9C Filing</li>
+          <li>Input Tax Credit (ITC) Reconciliation</li>
+          <li>GST Audit & Health Check</li>
+          <li>E-Way Bill Management</li>
+          <li>GST Appeals & Litigation</li>
+        </ul>
+      </div>
+      <!-- PF & ESI -->
+      <div class="service-card">
+        <div class="svc-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        </div>
+        <div class="svc-title">PF & ESI Compliance</div>
+        <div class="svc-desc">End-to-end provident fund and employee state insurance management for businesses.</div>
+        <ul class="svc-list">
+          <li>EPF & ESI Registration</li>
+          <li>Monthly ECR Filing (PF)</li>
+          <li>ESI Contribution Returns</li>
+          <li>PF Withdrawal Assistance</li>
+          <li>Inspection & Audit Support</li>
+          <li>Labour Law Compliance</li>
+        </ul>
+      </div>
+      <!-- Company Law -->
+      <div class="service-card">
+        <div class="svc-icon">
+          <svg viewBox="0 0 24 24"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+        </div>
+        <div class="svc-title">Company Law & ROC</div>
+        <div class="svc-desc">Company formation, compliance, and secretarial services under Companies Act 2013.</div>
+        <ul class="svc-list">
+          <li>Company & LLP Incorporation</li>
+          <li>ROC Annual Filings</li>
+          <li>DIR-3 KYC & DIN Services</li>
+          <li>Board & Shareholder Resolutions</li>
+          <li>Statutory Registers Maintenance</li>
+          <li>Strike Off & Winding Up</li>
+        </ul>
+      </div>
+      <!-- Advisory -->
+      <div class="service-card">
+        <div class="svc-icon">
+          <svg viewBox="0 0 24 24"><path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+        </div>
+        <div class="svc-title">Financial Advisory</div>
+        <div class="svc-desc">Strategic financial guidance for business growth, funding, and decision-making.</div>
+        <ul class="svc-list">
+          <li>Business Valuation</li>
+          <li>CMA Data & Project Reports</li>
+          <li>MSME Registration</li>
+          <li>Bank Loan Documentation</li>
+          <li>Financial Restructuring</li>
+          <li>Investment Advisory</li>
+        </ul>
+      </div>
+      <!-- Accounting -->
+      <div class="service-card">
+        <div class="svc-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2z"/></svg>
+        </div>
+        <div class="svc-title">Accounting & Payroll</div>
+        <div class="svc-desc">Outsourced accounting, bookkeeping, and payroll processing for businesses of all sizes.</div>
+        <ul class="svc-list">
+          <li>Bookkeeping (Tally/QuickBooks)</li>
+          <li>Monthly MIS Reports</li>
+          <li>Financial Statement Preparation</li>
+          <li>Payroll Processing</li>
+          <li>Accounts Payable/Receivable</li>
+          <li>Inventory & Stock Records</li>
+        </ul>
+      </div>
+      <!-- FEMA/International -->
+      <div class="service-card">
+        <div class="svc-icon">
+          <svg viewBox="0 0 24 24"><path d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <div class="svc-title">FEMA & International</div>
+        <div class="svc-desc">Foreign exchange and international taxation advisory for NRIs and cross-border transactions.</div>
+        <ul class="svc-list">
+          <li>NRI Taxation & ITR Filing</li>
+          <li>FEMA Compliance</li>
+          <li>Form 15CA/15CB</li>
+          <li>Foreign Remittances</li>
+          <li>DTAA Advisory</li>
+          <li>Transfer Pricing</li>
+        </ul>
+      </div>
+      <!-- Startup -->
+      <div class="service-card">
+        <div class="svc-icon">
+          <svg viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        </div>
+        <div class="svc-title">Startup & MSME Services</div>
+        <div class="svc-desc">Complete compliance and advisory packages designed for startups and small businesses.</div>
+        <ul class="svc-list">
+          <li>Startup India Registration</li>
+          <li>Udyam (MSME) Registration</li>
+          <li>Business Plan Preparation</li>
+          <li>Seed Funding Documentation</li>
+          <li>Compliance Packages</li>
+          <li>Virtual CFO Services</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GOVERNMENT LINKS -->
+<section class="section section-cream2" id="govlinks">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-head center">
+      <p class="eyebrow center">Official Portals</p>
+      <h2 class="section-title" style="text-align:center;">Government & Regulatory Links</h2>
+      <div class="gold-rule center"></div>
+      <p class="section-sub center">Direct access to key government portals for compliance, filing and reference.</p>
+    </div>
+
+    <!-- GST -->
+    <div style="margin-bottom:36px;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+        <span class="badge badge-gst" style="font-size:11px;padding:4px 12px;">GST</span>
+        <span style="font-size:14px;font-weight:600;color:var(--navy);">Goods & Services Tax</span>
+      </div>
+      <div class="gov-grid">
+        <a class="gov-card" href="https://www.gst.gov.in" target="_blank">
+          <div class="gov-cat">GST Portal</div>
+          <div class="gov-name">GST Main Portal</div>
+          <div class="gov-url">gst.gov.in</div>
+          <div class="gov-arrow">↗</div>
+        </a>
+        <a class="gov-card" href="https://services.gst.gov.in/services/login" target="_blank">
+          <div class="gov-cat">Filing</div>
+          <div class="gov-name">GST Return Filing</div>
+          <div class="gov-url">services.gst.gov.in</div>
+          <div class="gov-arrow">↗</div>
+        </a>
+        <a class="gov-card" href="https://ewaybillgst.gov.in" target="_blank">
+          <div class="gov-cat">E-Way Bill</div>
+          <div class="gov-name">E-Way Bill System</div>
+          <div class="gov-url">ewaybillgst.gov.in</div>
+          <div class="gov-arrow">↗</div>
+        </a>
+        <a class="gov-card" href="https://einvoice1.gst.gov.in" target="_blank">
+          <div class="gov-cat">E-Invoice</div>
+          <div class="gov-name">E-Invoice Portal</div>
+          <div class="gov-url">einvoice1.gst.gov.in</div>
+          <div class="gov-arrow">↗</div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Income Tax -->
+    <div style="margin-bottom:36px;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+        <span class="badge badge-tax" style="font-size:11px;padding:4px 12px;">Income Tax</span>
+        <span style="font-size:14px;font-weight:600;color:var(--navy);">Income Tax Department</span>
+      </div>
+      <div class="gov-grid">
+        <a class="gov-card" href="https://www.incometax.gov.in" target="_blank">
+          <div class="gov-cat">IT Portal</div>
+          <div class="gov-name">Income Tax e-Filing Portal</div>
+          <div class="gov-url">incometax.gov.in</div>
+          <div class="gov-arrow">↗</div>
+        </a>
+        <a class="gov-card" href="https://www.tdscpc.gov.in" target="_blank">
+          <div class="gov-cat">TDS</div>
+          <div class="gov-name">TRACES — TDS Portal</div>
+          <div class="gov-url">tdscpc.gov.in</div>
+          <div class="gov-arrow">↗</div>
+        </a>
+        <a class="gov-card" href="https://tin.tin.nsdl.com" target="_blank">
+          <div class="gov-cat">PAN / TAN</div>
+          <div class="gov-name">NSDL — PAN Services</div>
+          <div class="gov-url">tin.tin.nsdl.com</div>
+          <div class="gov-arrow">↗</div>
+        </a>
+        <a class="gov-card" href="https://www.incometaxindiaefiling.gov.in/aat/pan" target="_blank">
+          <div class="gov-cat">Tax Payment</div>
+          <div class="gov-name">Challan 280 — Tax Payment</div>
+          <div class="gov-url">incometax.gov.in</div>
+          <div class="gov-arrow">↗</div>
+        </a>
+      </div>
+    </div>
+
+    <!-- MCA / Company Law -->
+    <div style="margin-bottom:36px;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+        <span class="badge badge-comp" style="font-size:11px;padding:4px 12px;">Company Law</span>
+        <span style="font-size:14px;font-weight:600;color:var(--navy);">Ministry of Corporate Affairs</span>
+      </div>
+      <div class="gov-grid">
+        <a class="gov-card" href="https://www.mca.gov.in" target="_blank">
+          <div class="gov-cat">MCA</div>
+          <div class="gov-name">MCA Main Portal</div>
+          <div class="gov-url">mca.gov.in</div>
+          <div class="gov-arrow">↗</div>
+        </a>
+        <a class="gov-card" href="https://efiling.mca.gov.in" target="_blank">
+          <div class="gov-cat">ROC Filing</div>
+          <div class="gov-name">MCA e-Filing Portal</div>
+          <div class="gov-url">efiling.mca.gov.in</div>
+          <div class="gov-arrow">↗</div>
+        </a>
+        <a class="gov-card" href="https://www.startupindia.gov.in" target="_blank">
+          <div class="gov-cat">Startup</div>
+          <div class="gov-name">Startup India Portal</div>
+          <div class="gov-url">startupindia.gov.in</div>
+          <div class="gov-arrow">↗</div>
+        </a>
+        <a class="gov-card" href="https://udyamregistration.gov.in" target="_blank">
+          <div class="gov-cat">MSME</div>
+          <div class="gov-name">Udyam Registration</div>
+          <div class="gov-url">udyamregistration.gov.in</div>
+          <div class="gov-arrow">↗</div>
+        </a>
+      </div>
+    </div>
+
+    <!-- PF & ESI -->
+    <div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+        <span class="badge badge-pf" style="font-size:11px;padding:4px 12px;">PF & ESI</span>
+        <span style="font-size:14px;font-weight:600;color:var(--navy);">Provident Fund & Employee Insurance</span>
+      </div>
+      <div class="gov-grid">
+        <a class="gov-card" href="https://www.epfindia.gov.in" target="_blank">
+          <div class="gov-cat">EPFO</div>
+          <div class="gov-name">EPFO — PF Portal</div>
+          <div class="gov-url">epfindia.gov.in</div>
+          <div class="gov-arrow">↗</div>
+        </a>
+        <a class="gov-card" href="https://unifiedportal-mem.epfindia.gov.in" target="_blank">
+          <div class="gov-cat">PF Member</div>
+          <div class="gov-name">UAN Member Portal</div>
+          <div class="gov-url">unifiedportal-mem.epfindia.gov.in</div>
+          <div class="gov-arrow">↗</div>
+        </a>
+        <a class="gov-card" href="https://www.esic.gov.in" target="_blank">
+          <div class="gov-cat">ESI</div>
+          <div class="gov-name">ESIC Portal</div>
+          <div class="gov-url">esic.gov.in</div>
+          <div class="gov-arrow">↗</div>
+        </a>
+        <a class="gov-card" href="https://www.icai.org" target="_blank">
+          <div class="gov-cat">ICAI</div>
+          <div class="gov-name">Institute of Chartered Accountants</div>
+          <div class="gov-url">icai.org</div>
+          <div class="gov-arrow">↗</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KNOWLEDGE HUB -->
+<section class="section section-white" id="knowledge">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-head center">
+      <p class="eyebrow center">Knowledge Hub</p>
+      <h2 class="section-title" style="text-align:center;">Summary Notes & Articles</h2>
+      <div class="gold-rule center"></div>
+      <p class="section-sub center">Curated, easy-to-understand summaries on key compliance topics to keep you informed.</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('gst')">GST</button>
+      <button class="tab-btn" onclick="showTab('incometax')">Income Tax</button>
+      <button class="tab-btn" onclick="showTab('pf')">PF & ESI</button>
+      <button class="tab-btn" onclick="showTab('accounting')">Accounting</button>
+      <button class="tab-btn" onclick="showTab('company')">Company Law</button>
+      <button class="tab-btn" onclick="showTab('tds')">TDS & TCS</button>
+    </div>
+
+    <!-- GST -->
+    <div class="tab-panel active" id="tab-gst">
+      <div class="alert-box"><strong>Note:</strong> GST provisions are subject to frequent amendments. Always verify with the official GST portal or consult our team for current applicability.</div>
+      <div class="articles-grid">
+        <div class="article-card">
+          <div class="art-tag">GST Basics</div>
+          <div class="art-title">What is GST? A Complete Overview</div>
+          <div class="art-body">
+            <p>GST (Goods and Services Tax) is a single, unified indirect tax levied on supply of goods and services across India, replacing multiple taxes like VAT, service tax, excise duty.</p>
+            <p><strong>GST Structure:</strong></p>
+            <ul>
+              <li><strong>CGST</strong> — Central GST (Central Govt.)</li>
+              <li><strong>SGST</strong> — State GST (State Govt.)</li>
+              <li><strong>IGST</strong> — Integrated GST (Inter-state)</li>
+              <li><strong>UTGST</strong> — Union Territory GST</li>
+            </ul>
+            <p><strong>GST Rates:</strong> 0%, 5%, 12%, 18%, 28%</p>
+          </div>
+          <div class="art-footer">
+            <span class="art-date">Updated: 2025</span>
+            <a href="https://www.gst.gov.in" target="_blank" class="art-read">GST Portal ↗</a>
+          </div>
+        </div>
+        <div class="article-card">
+          <div class="art-tag">Registration</div>
+          <div class="art-title">GST Registration — Who Must Register?</div>
+          <div class="art-body">
+            <p><strong>Mandatory if:</strong></p>
+            <ul>
+              <li>Annual turnover exceeds ₹40 lakh (goods) or ₹20 lakh (services)</li>
+              <li>Inter-state supply of any value</li>
+              <li>E-commerce operators/sellers</li>
+              <li>Casual taxable persons</li>
+              <li>Input Service Distributors</li>
+            </ul>
+            <p><strong>Special category states:</strong> Threshold is ₹10 lakh (e.g., Manipur, Mizoram, Nagaland, Tripura).</p>
+            <p>Voluntary registration is also possible below threshold.</p>
+          </div>
+          <div class="art-footer">
+            <span class="art-date">Updated: 2025</span>
+            <a href="https://www.gst.gov.in" target="_blank" class="art-read">Register Now ↗</a>
+          </div>
+        </div>
+        <div class="article-card">
+          <div class="art-tag">Returns</div>
+          <div class="art-title">GST Returns — Types & Due Dates</div>
+          <div class="art-body">
+            <ul>
+              <li><strong>GSTR-1:</strong> Outward supply details — 11th of next month</li>
+              <li><strong>GSTR-3B:</strong> Monthly summary — 20th of next month</li>
+              <li><strong>GSTR-9:</strong> Annual return — 31st December</li>
+              <li><strong>GSTR-9C:</strong> Reconciliation statement — 31st December</li>
+              <li><strong>GSTR-4:</strong> Composition dealers — 30th April</li>
+              <li><strong>GSTR-7:</strong> TDS deductors — 10th of next month</li>
+            </ul>
+            <p>Late fees apply: ₹50/day (₹20/day for nil returns).</p>
+          </div>
+          <div class="art-footer">
+            <span class="art-date">Updated: 2025</span>
+            <a href="https://www.gst.gov.in" target="_blank" class="art-read">File Returns ↗</a>
+          </div>
+        </div>
+        <div class="article-card">
+          <div class="art-tag">ITC</div>
+          <div class="art-title">Input Tax Credit (ITC) — Key Rules</div>
+          <div class="art-body">
+            <p>ITC allows businesses to reduce GST paid on purchases from GST payable on sales.</p>
+            <p><strong>Conditions to claim ITC:</strong></p>
+            <ul>
+              <li>Tax invoice must be available</li>
+              <li>Goods/services must be received</li>
+              <li>Supplier must have paid tax</li>
+              <li>Return (GSTR-3B) must be filed</li>
+            </ul>
+            <p><strong>ITC not allowed on:</strong> Motor vehicles (personal use), food & beverages, club memberships, personal expenses.</p>
+          </div>
+          <div class="art-footer">
+            <span class="art-date">Updated: 2025</span>
+            <a href="https://www.gst.gov.in" target="_blank" class="art-read">Learn More ↗</a>
+          </div>
+        </div>
+        <div class="article-card">
+          <div class="art-tag">E-Invoice</div>
+          <div class="art-title">E-Invoicing Under GST — Applicability</div>
+          <div class="art-body">
+            <p>E-Invoicing is mandatory for businesses with turnover above ₹5 crore (as of 2023).</p>
+            <p><strong>How it works:</strong></p>
+            <ul>
+              <li>Invoice uploaded to IRP (Invoice Registration Portal)</li>
+              <li>System validates and generates IRN (Invoice Reference Number)</li>
+              <li>QR code is generated and must appear on invoice</li>
+            </ul>
+            <p>Exempted sectors: Banking, insurance, GTA, SEZ units.</p>
+          </div>
+          <div class="art-footer">
+            <span class="art-date">Updated: 2025</span>
+            <a href="https://einvoice1.gst.gov.in" target="_blank" class="art-read">E-Invoice Portal ↗</a>
+          </div>
+        </div>
+        <div class="article-card">
+          <div class="art-tag">Penalties</div>
+          <div class="art-title">GST Penalties & Offences</div>
+          <div class="art-body">
+            <p><strong>Common penalties:</strong></p>
+            <ul>
+              <li>Late filing: ₹50/day (max ₹5,000)</li>
+              <li>Short payment: 10% of tax (min ₹10,000)</li>
+              <li>Fraud/suppression: 100% of tax</li>
+              <li>Wrongful ITC claim: 100% of ITC + interest</li>
+            </ul>
+            <p><strong>Interest:</strong> 18% p.a. on delayed payment; 24% p.a. on wrongful ITC utilisation.</p>
+          </div>
+          <div class="art-footer">
+            <span class="art-date">Updated: 2025</span>
+            <a href="#contact" class="art-read">Get Help ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Income Tax -->
+    <div class="tab-panel" id="tab-incometax">
+      <div class="alert-box"><strong>Note:</strong> Tax rates and slabs are as per Finance Act 2024–25. Consult our experts for personalised tax planning.</div>
+      <div class="articles-grid">
+        <div class="article-card">
+          <div class="art-tag">Tax Slabs</div>
+          <div class="art-title">Income Tax Slabs AY 2025–26 (New Regime)</div>
+          <div class="art-body">
+            <ul>
+              <li>Up to ₹3,00,000 — Nil</li>
+              <li>₹3,00,001 – ₹7,00,000 — 5%</li>
+              <li>₹7,00,001 – ₹10,00,000 — 10%</li>
+              <li>₹10,00,001 – ₹12,00,000 — 15%</li>
+              <li>₹12,00,001 – ₹15,00,000 — 20%</li>
+              <li>Above ₹15,00,000 — 30%</li>
+            </ul>
+            <p>Rebate u/s 87A: Up to ₹25,000 for income up to ₹7 lakh.</p>
+          </div>
+          <div class="art-footer">
+            <span class="art-date">AY 2025–26</span>
+            <a href="https://www.incometax.gov.in" target="_blank" class="art-read">IT Portal ↗</a>
+          </div>
+        </div>
+        <div class="article-card">
+          <div class="art-tag">ITR Filing</div>
+          <div class="art-title">ITR Forms — Which Form to Use?</div>
+          <div class="art-body">
+            <ul>
+              <li><strong>ITR-1 (Sahaj):</strong> Salary, one house property, interest — up to ₹50L</li>
+              <li><strong>ITR-2:</strong> Capital gains, foreign income, multiple properties</li>
+              <li><strong>ITR-3:</strong> Business/profession income</li>
+              <li><strong>ITR-4 (Sugam):</strong> Presumptive income (44AD/44ADA/44AE)</li>
+              <li><strong>ITR-5:</strong> Partnership firms, LLPs, AOPs</li>
+              <li><strong>ITR-6:</strong> Companies (other than charitable)</li>
+            </ul>
+          </div>
+          <div class="art-footer">
+            <span class="art-date">AY 2025–26</span>
+            <a href="https://www.incometax.gov.in" target="_blank" class="art-read">File ITR ↗</a>
+          </div>
+        </div>
+        <div class="article-card">
+          <div class="art-tag">Deductions</div>
+          <div class="art-title">Key Deductions Under Old Tax Regime</div>
+          <div class="art-body">
+            <ul>
+              <li><strong>80C:</strong> ₹1.5L — PF, PPF, LIC, ELSS, Home loan principal</li>
+              <li><strong>80D:</strong> ₹25,000–₹50,000 — Health insurance premium</li>
+              <li><strong>80E:</strong> Education loan interest (unlimited)</li>
+              <li><strong>80G:</strong> Donations to eligible funds</li>
+              <li><strong>24(b):</strong> ₹2L — Home loan interest</li>
+              <li><strong>HRA:</strong> Exempt based on actual HRA, 40/50% of salary, rent paid</li>
+            </ul>
+          </div>
+          <div class="art-footer">
+            <span class="art-date">AY 2025–26</span>
+            <a href="#contact" class="art-read">Plan Your Tax ↗</a>
+          </div>
+        </div>
+        <div class="article-card">
+          <div class="art-tag">Capital Gains</div>
+          <div class="art-title">Capital Gains Tax — Rates & Rules</div>
+          <div class="art-body">
+            <p><strong>Short-Term Capital Gains (STCG):</strong></p>
+            <ul>
+              <li>Listed shares/MF: 20% (u/s 111A)</li>
+              <li>Other assets: Normal slab rate</li>
+            </ul>
+            <p><strong>Long-Term Capital Gains (LTCG):</strong></p>
+            <ul>
+              <li>Listed shares/MF: 12.5% (above ₹1.25L) u/s 112A</li>
+              <li>Other assets: 12.5% without indexation</li>
+            </ul>
+          </div>
+          <div class="art-footer">
+            <span class="art-date">Budget 2024</span>
+            <a href="#contact" class="art-read">Get Advice ↗</a>
+          </div>
+        </div>
+        <div class="article-card">
+          <div class="art-tag">Due Dates</div>
+          <div class="art-title">Income Tax Important Due Dates</div>
+          <div class="art-body">
+            <ul>
+              <li><strong>31 July:</strong> ITR for individuals (no audit)</li>
+              <li><strong>31 Oct:</strong> ITR for audit cases</li>
+              <li><strong>30 Nov:</strong> Transfer pricing cases</li>
+              <li><strong>15 June:</strong> 1st advance tax instalment (15%)</li>
+              <li><strong>15 Sep:</strong> 2nd instalment (45%)</li>
+              <li><strong>15 Dec:</strong> 3rd instalment (75%)</li>
+              <li><strong>15 Mar:</strong> 4th instalment (100%)</li>
+            </ul>
+          </div>
+          <div class="art-footer">
+            <span class="art-date">AY 2025–26</span>
+            <a href="#contact" class="art-read">Remind Me ↗</a>
+          </div>
+        </div>
+        <div class="article-card">
+          <div class="art-tag">Advance Tax</div>
+          <div class="art-title">Who Must Pay Advance Tax?</div>
+          <div class="art-body">
+            <p>Any taxpayer whose estimated tax liability for the year exceeds ₹10,000 must pay advance tax.</p>
+            <p><strong>Exemptions:</strong> Senior citizens (above 60) with no business income are exempt.</p>
+            <p><strong>Interest if not paid:</strong></p>
+            <ul>
+              <li>Section 234B: 1% per month for default</li>
+              <li>Section 234C: 1% per month for deferment</li>
+            </ul>
+          </div>
+          <div class="art-footer">
+            <span class="art-date">AY 2025–26</span>
+            <a href="#contact" class="art-read">Calculate Now ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PF & ESI -->
+    <div class="tab-panel" id="tab-pf">
+      <div class="alert-box"><strong>Note:</strong> PF and ESI are governed by the EPFO and ESIC respectively. Rates and applicability may change — contact us for current compliance requirements.</div>
+      <div class="articles-grid">
+        <div class="article-card">
+          <div class="art-tag">EPF Basics</div>
+          <div class="art-title">Employees' Provident Fund — Overview</div>
+          <div class="art-body">
+            <p>EPF is a retirement benefit scheme for employees in organisations with 20 or more employees.</p>
+            <p><strong>Contribution Rates:</strong></p>
+            <ul>
+              <li>Employee: 12% of Basic + DA</li>
+              <li>Employer: 12% (8.33% to EPS + 3.67% to EPF)</li>
+            </ul>
+            <p><strong>Wage ceiling for ESI:</strong> ₹15,000/month (₹21,000 for new employees in first 2 years)</p>
+          </div>
+          <div class="art-footer">
+            <span class="art-date">Updated: 2025</span>
+            <a href="https://www.epfindia.gov.in" target="_blank" class="art-read">EPFO Portal ↗</a>
+          </div>
+        </div>
+        <div class="article-card">
+          <div class="art-tag">ESI</div>
+          <div class="art-title">Employee State Insurance (ESI) — Key Facts</div>
+          <div class="art-body">
+            <p>ESI provides medical, maternity, disability and death benefits to workers earning up to ₹21,000/month.</p>
+            <p><strong>Contribution Rates:</strong></p>
+            <ul>
+              <li>Employee: 0.75% of gross wages</li>
+              <li>Employer: 3.25% of gross wages</li>
+            </ul>
+            <p><strong>Applicability:</strong> Establishments with 10 or more employees (20 in some states).</p>
+            <p>Benefits include free medical care at ESI hospitals and dispensaries.</p>
+          </div>
+          <div class="art-footer">
+            <span class="art-date">Updated: 2025</span>
+            <a href="https://www.esic.gov.in" target="_blank" class="art-read">ESIC Portal ↗</a>
+          </div>
+        </div>
+        <div class="article-card">
+          <div class="art-tag">PF Compliance</div>
+          <div class="art-title">PF Filing & Due Dates</div>
+          <div class="art-body">
+            <ul>
+              <li><strong>ECR Filing:</strong> Monthly by 15th of next month</li>
+              <li><strong>Payment due:</strong> 15th of following month</li>
+              <li><strong>Annual Return:</strong> Form 3A & 6A by 30 April</li>
+              <li><strong>KYC updation:</strong> Aadhar, PAN, bank linked via UAN</li>
+            </ul>
+            <p><strong>Penalty for delay:</strong> Damages @ 5% to 25% p.a. based on delay period + interest 12% p.a.</p>
+          </div>
+          <div class="art-footer">
+            <span class="art-date">Updated: 2025</span>
+            <a href="#contact" class="art-read">Get Help ↗</a>
+          </div>
+        </div>
+        <div class="article-card">
+          <div class="art-tag">PF Withdrawal</div>
+          <div class="art-title">PF Withdrawal — Rules & Process</div>
+          <div class="art-body">
+            <p><strong>Full withdrawal allowed when:</strong></p>
+            <ul>
+              <li>Retirement (age 58)</li>
+              <li>2+ months unemployed</li>
+              <li>Permanent emigration from India</li>
+            </ul>
+            <p><strong>Partial withdrawal for:</strong> Medical emergency, marriage, education, home purchase/construction (subject to conditions).</p>
+            <p><strong>Tax:</strong> Taxable if withdrawn before 5 years of continuous service.</p>
+          </div>
+          <div class="art-footer">
+            <span class="art-date">Updated: 2025</span>
+            <a href="https://unifiedportal-mem.epfindia.gov.in" target="_blank" class="art-read">UAN Portal ↗</a>
+          </div>
+        </div>
+        <div class="article-card">
+          <div class="art-tag">Registration</div>
+          <div class="art-title">PF & ESI Registration — Who Needs It?</div>
+          <div class="art-body">
+            <p><strong>PF Registration mandatory for:</strong> Establishments with 20+ employees. Voluntary registration possible.</p>
+            <p><strong>ESI Registration mandatory for:</strong> Factories/establishments with 10+ employees earning ≤ ₹21,000/month.</p>
+            <p><strong>Documents needed:</strong> PAN, GST, bank details, employee list, address proof.</p>
+            <p>Registration must be obtained within 30 days of applicability.</p>
+          </div>
+          <div class="art-footer">
+            <span class="art-date">Updated: 2025</span>
+            <a href="#contact" class="art-read">Register Now ↗</a>
+          </div>
+        </div>
+        <div class="article-card">
+          <div class="art-tag">Benefits</div>
+          <div class="art-title">EPF Benefits — EPS & EDLI</div>
+          <div class="art-body">
+            <p><strong>EPS (Employee Pension Scheme):</strong> Pension on retirement after 10 years of service. Monthly pension from age 58.</p>
+            <p><strong>EDLI (Employee Deposit Linked Insurance):</strong> Life insurance benefit up to ₹7 lakh to nominee in case of employee's death in service.</p>
+            <p><strong>EPF Interest:</strong> Currently 8.25% per annum, declared annually by EPFO.</p>
+          </div>
+          <div class="art-footer">
+            <span class="art-date">2024–25</span>
+            <a href="https://www.epfindia.gov.in" target="_blank" class="art-read">EPFO ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Accounting -->
+    <div class="tab-panel" id="tab-accounting">
+      <div class="articles-grid">
+        <div class="article-card">
+          <div class="art-tag">Basics</div>
+          <div class="art-title">Golden Rules of Accounting</div>
+          <div class="art-body">
+            <p><strong>Real Account:</strong> Debit what comes in, Credit what goes out.</p>
+            <p><strong>Personal Account:</strong> Debit the receiver, Credit the giver.</p>
+            <p><strong>Nominal Account:</strong> Debit all expenses/losses, Credit all incomes/gains.</p>
+            <p>These three rules form the backbone of double-entry bookkeeping, which is mandatory for all companies in India.</p>
+          </div>
+          <div class="art-footer">
+            <span class="art-date">Fundamentals</span>
+            <a href="#contact" class="art-read">Our Services ↗</a>
+          </div>
+        </div>
+        <div class="article-card">
+          <div class="art-tag">Financial Statements</div>
+          <div class="art-title">Key Financial Statements Every Business Needs</div>
+          <div class="art-body">
+            <ul>
+              <li><strong>Balance Sheet:</strong> Assets = Liabilities + Equity at a point in time</li>
+              <li><strong>P&L Statement:</strong> Revenue − Expenses = Profit/Loss over a period</li>
+              <li><strong>Cash Flow Statement:</strong> Tracks actual cash in/out (operating, investing, financing)</li>
+              <li><strong>Notes to Accounts:</strong> Disclosures and accounting policies</li>
+            </ul>
+            <p>All companies must maintain books as per Companies Act 2013 and Ind AS.</p>
+          </div>
+          <div class="art-footer">
+            <span class="art-date">Fundamentals</span>
+            <a href="#contact" class="art-read">Get Started ↗</a>
+          </div>
+        </div>
+        <div class="article-card">
+          <div class="art-tag">Ind AS</div>
+          <div class="art-title">Indian Accounting Standards (Ind AS)</div>
+          <div class="art-body">
+            <p>Ind AS are converged with IFRS and mandatory for:</p>
+            <ul>
+              <li>Listed companies</li>
+              <li>Companies with net worth ≥ ₹250 crore</li>
+              <li>Banks, NBFCs (RBI-notified schedule)</li>
+            </ul>
+            <p>SMEs and others may follow <strong>AS (Accounting Standards)</strong> prescribed by ICAI.</p>
+            <p>Key Ind AS: Ind AS 115 (Revenue), Ind AS 116 (Leases), Ind AS 109 (Financial Instruments).</p>
+          </div>
+          <div class="art-footer">
+            <span class="art-date">Updated: 2025</span>
+            <a href="https://www.icai.org" target="_blank" class="art-read">ICAI ↗</a>
+          </div>
+        </div>
+        <div class="article-card">
+          <div class="art-tag">Books of Accounts</div>
+          <div class="art-title">Mandatory Books of Accounts Under Income Tax</div>
+          <div class="art-body">
+            <p>Section 44AA mandates maintenance of prescribed books for:</p>
+            <ul>
+              <li>Professionals (doctors, lawyers, CA, architects etc.) with income > ₹2.5L or receipts > ₹25L</li>
+              <li>Business persons with income > ₹2.5L or turnover > ₹25L in any of 3 preceding years</li>
+            </ul>
+            <p><strong>Required records:</strong> Cash book, journal, ledger, bills/receipts above ₹50.</p>
+          </div>
+          <div class="art-footer">
+            <span class="art-date">Updated: 2025</span>
+            <a href="#contact" class="art-read">Get Help ↗</a>
+          </div>
+        </div>
+        <div class="article-card">
+          <div class="art-tag">Depreciation</div>
+          <div class="art-title">Depreciation — Companies Act vs Income Tax</div>
+          <div class="art-body">
+            <p><strong>Companies Act (Schedule II):</strong> Useful life based SLM/WDV method. Mandatory for financial statements.</p>
+            <p><strong>Income Tax (Section 32):</strong> WDV method at prescribed rates (e.g., Building 10%, Plant 15%, Computers 40%).</p>
+            <p>The two often differ — leading to deferred tax adjustments.</p>
+            <p>Additional depreciation of 20% available for new plant/machinery in manufacturing.</p>
+          </div>
+          <div class="art-footer">
+            <span class="art-date">Updated: 2025</span>
+            <a href="#contact" class="art-read">Consult Us ↗</a>
+          </div>
+        </div>
+        <div class="article-card">
+          <div class="art-tag">MIS Reports</div>
+          <div class="art-title">Monthly MIS Reports — What to Track</div>
+          <div class="art-body">
+            <p>Key metrics to monitor monthly:</p>
+            <ul>
+              <li>Revenue vs Budget variance</li>
+              <li>Gross Profit & Net Profit margins</li>
+              <li>Debtor & Creditor ageing</li>
+              <li>Cash & Bank position</li>
+              <li>Inventory turnover ratio</li>
+              <li>Outstanding statutory liabilities</li>
+            </ul>
+            <p>Good MIS enables timely business decisions and prevents compliance surprises.</p>
+          </div>
+          <div class="art-footer">
+            <span class="art-date">Best Practices</span>
+            <a href="#contact" class="art-read">Our Services ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Company Law -->
+    <div class="tab-panel" id="tab-company">
+      <div class="alert-box"><strong>Note:</strong> Companies Act 2013 provisions. MCA updates rules frequently — always verify with current MCA notifications.</div>
+      <div class="articles-grid">
+        <div class="article-card">
+          <div class="art-tag">Entity Types</div>
+          <div class="art-title">Choosing the Right Business Structure</div>
+          <div class="art-body">
+            <ul>
+              <li><strong>Sole Proprietorship:</strong> Simple, unlimited liability, no separate entity</li>
+              <li><strong>Partnership Firm:</strong> 2–50 partners, unlimited liability</li>
+              <li><strong>LLP:</strong> Limited liability, flexible structure, less compliance</li>
+              <li><strong>Private Limited Company:</strong> Separate legal entity, limited liability, max 200 members</li>
+              <li><strong>OPC:</strong> Single person company — good for solo entrepreneurs</li>
+            </ul>
+          </div>
+          <div class="art-footer">
+            <span class="art-date">Updated: 2025</span>
+            <a href="#contact" class="art-read">Get Advice ↗</a>
+          </div>
+        </div>
+        <div class="article-card">
+          <div class="art-tag">Annual Compliance</div>
+          <div class="art-title">Private Limited Co. — Annual Compliance</div>
+          <div class="art-body">
+            <ul>
+              <li><strong>AGM:</strong> Within 6 months of FY end</li>
+              <li><strong>AOC-4:</strong> Financial statements — within 30 days of AGM</li>
+              <li><strong>MGT-7:</strong> Annual return — within 60 days of AGM</li>
+              <li><strong>DIR-3 KYC:</strong> Directors' KYC — 30 September annually</li>
+              <li><strong>ADT-1:</strong> Auditor appointment — within 15 days of AGM</li>
+              <li><strong>MSME-I:</strong> Outstanding to MSME — April & October</li>
+            </ul>
+          </div>
+          <div class="art-footer">
+            <span class="art-date">Updated: 2025</span>
+            <a href="https://www.mca.gov.in" target="_blank" class="art-read">MCA Portal ↗</a>
+          </div>
+        </div>
+        <div class="article-card">
+          <div class="art-tag">Directors</div>
+          <div class="art-title">Director Requirements Under Companies Act</div>
+          <div class="art-body">
+            <ul>
+              <li>Private Ltd: Minimum 2 directors, 1 must be Indian resident</li>
+              <li>Public Ltd: Minimum 3 directors</li>
+              <li>Maximum 15 directors (can increase by special resolution)</li>
+              <li>DIN (Director Identification Number) mandatory for all directors</li>
+              <li>DIR-3 KYC must be done annually</li>
+              <li>Independent directors required for listed/large companies</li>
+            </ul>
+          </div>
+          <div class="art-footer">
+            <span class="art-date">Updated: 2025</span>
+            <a href="#contact" class="art-read">Our Services ↗</a>
+          </div>
+        </div>
+        <div class="article-card">
+          <div class="art-tag">Penalties</div>
+          <div class="art-title">MCA Penalties for Non-Compliance</div>
+          <div class="art-body">
+            <p><strong>Late filing fees (from 2023):</strong></p>
+            <ul>
+              <li>Small co. / OPC: Flat ₹200/day per form (max 2× normal fees)</li>
+              <li>Other companies: ₹400/day per form</li>
+            </ul>
+            <p><strong>Additional:</strong> Strike off risk, disqualification of directors if forms not filed for 3 consecutive years.</p>
+            <p>CFSS (amnesty) schemes launched periodically for waiver of late fees.</p>
+          </div>
+          <div class="art-footer">
+            <span class="art-date">Updated: 2025</span>
+            <a href="#contact" class="art-read">Get Help ↗</a>
+          </div>
+        </div>
+        <div class="article-card">
+          <div class="art-tag">Board Meetings</div>
+          <div class="art-title">Board Meeting Requirements</div>
+          <div class="art-body">
+            <ul>
+              <li>Minimum 4 board meetings per year</li>
+              <li>Not more than 120 days gap between two meetings</li>
+              <li>Notice: 7 days in advance (shorter with consent)</li>
+              <li>Quorum: 1/3 of total directors or 2 directors, whichever is higher</li>
+              <li>Minutes must be signed by Chairman within 30 days</li>
+            </ul>
+          </div>
+          <div class="art-footer">
+            <span class="art-date">Updated: 2025</span>
+            <a href="#contact" class="art-read">Consult Us ↗</a>
+          </div>
+        </div>
+        <div class="article-card">
+          <div class="art-tag">MSME</div>
+          <div class="art-title">MSME Classification & Benefits</div>
+          <div class="art-body">
+            <p><strong>Classification (Investment + Turnover):</strong></p>
+            <ul>
+              <li><strong>Micro:</strong> ≤ ₹1Cr + ≤ ₹5Cr</li>
+              <li><strong>Small:</strong> ≤ ₹10Cr + ≤ ₹50Cr</li>
+              <li><strong>Medium:</strong> ≤ ₹50Cr + ≤ ₹250Cr</li>
+            </ul>
+            <p><strong>Benefits:</strong> Priority lending, collateral-free loans, lower interest rates, govt. tender preference, delayed payment protection (45-day rule).</p>
+          </div>
+          <div class="art-footer">
+            <span class="art-date">Updated: 2025</span>
+            <a href="https://udyamregistration.gov.in" target="_blank" class="art-read">Register ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TDS -->
+    <div class="tab-panel" id="tab-tds">
+      <div class="alert-box"><strong>Note:</strong> TDS rates are as per Finance Act 2024. Budget 2024 revised several rates — contact us for updated applicability.</div>
+      <div class="articles-grid">
+        <div class="article-card">
+          <div class="art-tag">TDS Basics</div>
+          <div class="art-title">What is TDS — Tax Deducted at Source?</div>
+          <div class="art-body">
+            <p>TDS is a mechanism where the payer deducts tax at the time of payment and deposits it with the government on behalf of the payee.</p>
+            <p><strong>Common TDS sections:</strong></p>
+            <ul>
+              <li>192: Salary payments</li>
+              <li>194C: Contractor payments (1%/2%)</li>
+              <li>194J: Professional fees (10%)</li>
+              <li>194I: Rent (2%/10%)</li>
+              <li>194H: Commission/brokerage (5%)</li>
+            </ul>
+          </div>
+          <div class="art-footer">
+            <span class="art-date">Updated: 2025</span>
+            <a href="https://www.tdscpc.gov.in" target="_blank" class="art-read">TRACES ↗</a>
+          </div>
+        </div>
+        <div class="article-card">
+          <div class="art-tag">Due Dates</div>
+          <div class="art-title">TDS Payment & Return Due Dates</div>
+          <div class="art-body">
+            <p><strong>TDS payment:</strong> 7th of following month (30 April for March).</p>
+            <p><strong>TDS Returns (quarterly):</strong></p>
+            <ul>
+              <li>Q1 (Apr–Jun): 31 July</li>
+              <li>Q2 (Jul–Sep): 31 October</li>
+              <li>Q3 (Oct–Dec): 31 January</li>
+              <li>Q4 (Jan–Mar): 31 May</li>
+            </ul>
+            <p><strong>Form 16 / 16A:</strong> Issued to deductee within 15 days of due date of return.</p>
+          </div>
+          <div class="art-footer">
+            <span class="art-date">AY 2025–26</span>
+            <a href="#contact" class="art-read">File Returns ↗</a>
+          </div>
+        </div>
+        <div class="article-card">
+          <div class="art-tag">Penalties</div>
+          <div class="art-title">TDS Non-Compliance Consequences</div>
+          <div class="art-body">
+            <ul>
+              <li><strong>Late deduction:</strong> Interest 1% per month from due date to deduction date</li>
+              <li><strong>Late deposit:</strong> Interest 1.5% per month from deduction date to payment date</li>
+              <li><strong>Late return filing:</strong> ₹200/day (max = TDS amount) u/s 234E</li>
+              <li><strong>Penalty u/s 271H:</strong> ₹10,000 to ₹1,00,000 for incorrect returns</li>
+              <li>Disallowance of 30% expense u/s 40(a)(ia) for non-deduction</li>
+            </ul>
+          </div>
+          <div class="art-footer">
+            <span class="art-date">Updated: 2025</span>
+            <a href="#contact" class="art-read">Get Help ↗</a>
+          </div>
+        </div>
+        <div class="article-card">
+          <div class="art-tag">TCS</div>
+          <div class="art-title">TCS — Tax Collected at Source</div>
+          <div class="art-body">
+            <p>TCS is collected by the seller from the buyer at the time of sale.</p>
+            <p><strong>Key TCS provisions:</strong></p>
+            <ul>
+              <li>206C(1H): Sale of goods > ₹50L — 0.1%</li>
+              <li>206C(1G): LRS remittance — 20% (above ₹7L)</li>
+              <li>206C(1G): Overseas tour packages — 20%</li>
+              <li>Scrap: 1%, Timber: 2.5%, Tendu leaves: 5%</li>
+            </ul>
+          </div>
+          <div class="art-footer">
+            <span class="art-date">Budget 2024</span>
+            <a href="#contact" class="art-read">Consult Us ↗</a>
+          </div>
+        </div>
+        <div class="article-card">
+          <div class="art-tag">Lower Deduction</div>
+          <div class="art-title">Lower / Nil TDS Certificate u/s 197</div>
+          <div class="art-body">
+            <p>A taxpayer can apply for lower or nil TDS deduction certificate if their total tax liability is lower than TDS that would be deducted.</p>
+            <p><strong>How to apply:</strong> Online through TRACES portal — Form 13.</p>
+            <p><strong>Useful for:</strong> Companies with losses, lower income taxpayers, senior citizens.</p>
+            <p>Certificate valid for the financial year specified.</p>
+          </div>
+          <div class="art-footer">
+            <span class="art-date">Updated: 2025</span>
+            <a href="https://www.tdscpc.gov.in" target="_blank" class="art-read">Apply on TRACES ↗</a>
+          </div>
+        </div>
+        <div class="article-card">
+          <div class="art-tag">26AS & AIS</div>
+          <div class="art-title">Form 26AS & Annual Information Statement</div>
+          <div class="art-body">
+            <p><strong>Form 26AS:</strong> Tax credit statement showing TDS/TCS deducted, advance tax paid, and self-assessment tax paid against your PAN.</p>
+            <p><strong>AIS (Annual Information Statement):</strong> More comprehensive — includes interest, dividends, securities transactions, foreign remittances, and more.</p>
+            <p>Always reconcile your income with 26AS/AIS before filing ITR to avoid notices.</p>
+          </div>
+          <div class="art-footer">
+            <span class="art-date">Updated: 2025</span>
+            <a href="https://www.incometax.gov.in" target="_blank" class="art-read">View 26AS ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPLIANCE CALENDAR -->
+<section class="section-sm section-cream" id="calendar">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-head center" style="margin-bottom:36px;">
+      <p class="eyebrow center">Stay on Track</p>
+      <h2 class="section-title" style="text-align:center;">Compliance Calendar 2025–26</h2>
+      <div class="gold-rule center"></div>
+    </div>
+    <div class="cal-grid">
+      <div class="cal-card">
+        <div class="cal-header">
+          <span class="cal-month">April 2025</span>
+        </div>
+        <div class="cal-body">
+          <div class="cal-item"><span class="cal-date">7</span><span class="cal-desc">TDS/TCS payment (Mar)</span></div>
+          <div class="cal-item"><span class="cal-date">11</span><span class="cal-desc">GSTR-1 (Mar)</span></div>
+          <div class="cal-item"><span class="cal-date">15</span><span class="cal-desc">PF/ESI payment</span></div>
+          <div class="cal-item"><span class="cal-date">20</span><span class="cal-desc">GSTR-3B (Mar)</span></div>
+          <div class="cal-item"><span class="cal-date">30</span><span class="cal-desc">PF Annual Return</span></div>
+        </div>
+      </div>
+      <div class="cal-card">
+        <div class="cal-header">
+          <span class="cal-month">June 2025</span>
+        </div>
+        <div class="cal-body">
+          <div class="cal-item"><span class="cal-date">7</span><span class="cal-desc">TDS payment (May)</span></div>
+          <div class="cal-item"><span class="cal-date">11</span><span class="cal-desc">GSTR-1 (May)</span></div>
+          <div class="cal-item"><span class="cal-date">15</span><span class="cal-desc">Advance Tax (15%)</span></div>
+          <div class="cal-item"><span class="cal-date">15</span><span class="cal-desc">PF/ESI payment</span></div>
+          <div class="cal-item"><span class="cal-date">30</span><span class="cal-desc">DIR-3 KYC deadline</span></div>
+        </div>
+      </div>
+      <div class="cal-card">
+        <div class="cal-header">
+          <span class="cal-month">July 2025</span>
+        </div>
+        <div class="cal-body">
+          <div class="cal-item"><span class="cal-date">11</span><span class="cal-desc">GSTR-1 (Jun)</span></div>
+          <div class="cal-item"><span class="cal-date">20</span><span class="cal-desc">GSTR-3B (Jun)</span></div>
+          <div class="cal-item"><span class="cal-date">31</span><span class="cal-desc">ITR filing (individuals)</span></div>
+          <div class="cal-item"><span class="cal-date">31</span><span class="cal-desc">TDS Q1 return</span></div>
+          <div class="cal-item"><span class="cal-date">31</span><span class="cal-desc">Form 16A issue date</span></div>
+        </div>
+      </div>
+      <div class="cal-card">
+        <div class="cal-header">
+          <span class="cal-month">Sep – Dec 2025</span>
+        </div>
+        <div class="cal-body">
+          <div class="cal-item"><span class="cal-date">15/9</span><span class="cal-desc">Advance Tax 2nd (45%)</span></div>
+          <div class="cal-item"><span class="cal-date">30/9</span><span class="cal-desc">DIR-3 KYC</span></div>
+          <div class="cal-item"><span class="cal-date">31/10</span><span class="cal-desc">ITR (audit cases)</span></div>
+          <div class="cal-item"><span class="cal-date">15/12</span><span class="cal-desc">Advance Tax 3rd (75%)</span></div>
+          <div class="cal-item"><span class="cal-date">31/12</span><span class="cal-desc">GSTR-9 & 9C</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="section section-dark" id="why">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-head center" style="margin-bottom:48px;">
+      <p class="eyebrow center" style="color:var(--gold);">Why Choose Us</p>
+      <h2 class="section-title white" style="text-align:center;">The Gnanaprakasam Standard</h2>
+      <div class="gold-rule center"></div>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-num">01</div>
+        <div class="why-title">Deep Expertise</div>
+        <div class="why-text">10+ years of multi-industry experience ensuring nuanced, accurate financial and compliance guidance every time.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-num">02</div>
+        <div class="why-title">Strict Confidentiality</div>
+        <div class="why-text">Your financial information is held to the highest standards of professional secrecy and data protection.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-num">03</div>
+        <div class="why-title">Zero Missed Deadlines</div>
+        <div class="why-text">We track all your compliance dates and ensure returns, filings, and audits are always on time.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-num">04</div>
+        <div class="why-title">Personalised Service</div>
+        <div class="why-text">Tailored solutions for your specific situation — not cookie-cutter advice, but genuine partnership.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section section-white">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-head center">
+      <p class="eyebrow center">Client Stories</p>
+      <h2 class="section-title" style="text-align:center;">What Our Clients Say</h2>
+      <div class="gold-rule center"></div>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-text">"Gnanaprakasam and Co. has been managing our company's GST and accounts for 5 years. Their attention to detail and proactive approach has saved us significantly in penalties and tax."</div>
+        <div class="testi-author">
+          <div class="testi-avatar">RK</div>
+          <div>
+            <div class="testi-name">Rajesh Kumar</div>
+            <div class="testi-company">Director, RK Traders Pvt. Ltd.</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-text">"As an NRI, I was worried about my India income tax compliance. The team handled my ITR and FEMA matters professionally and explained everything in simple terms. Highly recommended."</div>
+        <div class="testi-author">
+          <div class="testi-avatar">PS</div>
+          <div>
+            <div class="testi-name">Priya Shankar</div>
+            <div class="testi-company">NRI Client — Dubai</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-text">"We incorporated our startup through them and they've been our compliance partners since day one. Their startup package is excellent value — covering everything from ROC to GST to payroll."</div>
+        <div class="testi-author">
+          <div class="testi-avatar">AM</div>
+          <div>
+            <div class="testi-name">Arun Muthu</div>
+            <div class="testi-company">Co-founder, TechVenture Solutions</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section section-cream" id="contact">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-head center">
+      <p class="eyebrow center">Get in Touch</p>
+      <h2 class="section-title" style="text-align:center;">Schedule a Free Consultation</h2>
+      <div class="gold-rule center"></div>
+      <p class="section-sub center">Have a question or need help with compliance? Reach out — we typically respond within 4 business hours.</p>
+    </div>
+    <div class="contact-layout">
+      <div class="contact-info">
+        <div class="contact-block">
+          <div class="contact-block-title">Contact Details</div>
+          <div class="contact-row">
+            <div class="c-icon">
+              <svg viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+            </div>
+            <div>
+              <div class="c-label">Phone</div>
+              <div class="c-value"><a href="tel:+917010066106">+91 70100 66106</a></div>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="c-icon">
+              <svg viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            </div>
+            <div>
+              <div class="c-label">Email</div>
+              <div class="c-value"><a href="mailto:prakasamandco@yahoo.com">prakasamandco@yahoo.com</a></div>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="c-icon">
+              <svg viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </div>
+            <div>
+              <div class="c-label">Location</div>
+              <div class="c-value">Chennai, Tamil Nadu, India</div>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="c-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <div>
+              <div class="c-label">Office Hours</div>
+              <div class="c-value">Mon – Sat: 9:00 AM – 6:00 PM</div>
+            </div>
+          </div>
+        </div>
+        <div class="contact-block">
+          <div class="contact-block-title">Quick Service Links</div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <a href="https://www.gst.gov.in" target="_blank" style="display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--navy);text-decoration:none;padding:8px 0;border-bottom:1px solid var(--border);"><span>GST Portal</span><span style="color:var(--gold);">↗</span></a>
+            <a href="https://www.incometax.gov.in" target="_blank" style="display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--navy);text-decoration:none;padding:8px 0;border-bottom:1px solid var(--border);"><span>Income Tax e-Filing</span><span style="color:var(--gold);">↗</span></a>
+            <a href="https://www.epfindia.gov.in" target="_blank" style="display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--navy);text-decoration:none;padding:8px 0;border-bottom:1px solid var(--border);"><span>EPFO Portal</span><span style="color:var(--gold);">↗</span></a>
+            <a href="https://www.mca.gov.in" target="_blank" style="display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--navy);text-decoration:none;padding:8px 0;"><span>MCA Portal</span><span style="color:var(--gold);">↗</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <div style="font-family:'Playfair Display',serif;font-size:19px;font-weight:600;color:var(--navy);margin-bottom:22px;">Send an Enquiry</div>
+        <div class="form-row">
+          <div>
+            <label class="form-label">Full Name *</label>
+            <input type="text" class="form-input" id="f-name" placeholder="Your full name">
+          </div>
+          <div>
+            <label class="form-label">Mobile Number *</label>
+            <input type="tel" class="form-input" id="f-mobile" placeholder="+91 XXXXX XXXXX" maxlength="15">
+          </div>
+        </div>
+        <div class="form-row">
+          <div>
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-input" id="f-email" placeholder="your@email.com">
+          </div>
+          <div>
+            <label class="form-label">Service Required</label>
+            <select class="form-input" id="f-service">
+              <option value="">Select a service...</option>
+              <option>Audit & Assurance</option>
+              <option>Income Tax / ITR Filing</option>
+              <option>GST Compliance</option>
+              <option>PF & ESI</option>
+              <option>Company Incorporation</option>
+              <option>Financial Advisory</option>
+              <option>Accounting & Bookkeeping</option>
+              <option>TDS/TCS Compliance</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Your Message *</label>
+          <textarea class="form-input" id="f-msg" placeholder="Briefly describe your requirement or query..."></textarea>
+        </div>
+        <button class="form-submit" onclick="sendEnquiry()">Send Enquiry →</button>
+        <p style="font-size:11.5px;color:var(--text-light);margin-top:12px;text-align:center;">We respond within 4 business hours. All enquiries are strictly confidential.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-main">
+    <div class="footer-brand">
+      <div class="logo" style="text-decoration:none;margin-bottom:12px;">
+        <div class="logo-emblem">
+          <svg viewBox="0 0 26 26" fill="none"><path d="M13 2L3 7v6c0 5.55 4.3 10.74 10 12 5.7-1.26 10-6.45 10-12V7L13 2z" stroke="#b89450" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 13l2.5 2.5L17 10" stroke="#b89450" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-name">Gnanaprakasam and Co.</span>
+          <span class="logo-tag">Chartered Accountants</span>
+        </div>
+      </div>
+      <p class="footer-tagline">Trusted financial and compliance partner for individuals, businesses, and corporates across India.</p>
+      <div class="footer-contact-item">📞 <a href="tel:+917010066106">+91 70100 66106</a></div>
+      <div class="footer-contact-item">✉ <a href="mailto:prakasamandco@yahoo.com">prakasamandco@yahoo.com</a></div>
+      <div class="footer-contact-item" style="color:rgba(255,255,255,0.4);">Chennai, Tamil Nadu, India</div>
+    </div>
+    <div>
+      <div class="footer-col-title">Our Services</div>
+      <ul class="footer-links">
+        <li><a href="#services">Audit & Assurance</a></li>
+        <li><a href="#services">Direct Taxation</a></li>
+        <li><a href="#services">GST Compliance</a></li>
+        <li><a href="#services">PF & ESI</a></li>
+        <li><a href="#services">Company Law</a></li>
+        <li><a href="#services">Financial Advisory</a></li>
+        <li><a href="#services">Accounting & Payroll</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Resources</div>
+      <ul class="footer-links">
+        <li><a href="#knowledge">GST Notes</a></li>
+        <li><a href="#knowledge">Income Tax Guide</a></li>
+        <li><a href="#knowledge">PF & ESI Notes</a></li>
+        <li><a href="#knowledge">TDS / TCS</a></li>
+        <li><a href="#calendar">Compliance Calendar</a></li>
+        <li><a href="#govlinks">Govt. Portals</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Govt. Portals</div>
+      <ul class="footer-links">
+        <li><a href="https://www.gst.gov.in" target="_blank">GST Portal ↗</a></li>
+        <li><a href="https://www.incometax.gov.in" target="_blank">Income Tax ↗</a></li>
+        <li><a href="https://www.mca.gov.in" target="_blank">MCA Portal ↗</a></li>
+        <li><a href="https://www.epfindia.gov.in" target="_blank">EPFO ↗</a></li>
+        <li><a href="https://www.esic.gov.in" target="_blank">ESIC ↗</a></li>
+        <li><a href="https://www.icai.org" target="_blank">ICAI ↗</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-disclaimer">
+    <strong style="color:rgba(255,255,255,0.4);">Disclaimer:</strong> The information on this website is for general guidance only and does not constitute professional advice. Tax laws are subject to change. Please consult our CA team for advice specific to your situation.
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 Gnanaprakasam and Co., Chartered Accountants. All rights reserved.</span>
+    <span class="footer-right">Chennai, Tamil Nadu · India · ICAI Member</span>
+  </div>
+</footer>
+
+<script>
+function showTab(id) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+function sendEnquiry() {
+  var name = document.getElementById('f-name').value.trim();
+  var mobile = document.getElementById('f-mobile').value.trim();
+  var email = document.getElementById('f-email').value.trim();
+  var service = document.getElementById('f-service').value;
+  var msg = document.getElementById('f-msg').value.trim();
+  if (!name || !mobile || !msg) {
+    alert('Please fill in your Name, Mobile Number, and Message.');
+    return;
+  }
+  var body = 'Name: ' + name +
+    '\nMobile: ' + mobile +
+    (email ? '\nEmail: ' + email : '') +
+    (service ? '\nService Required: ' + service : '') +
+    '\n\nMessage:\n' + msg;
+  window.location.href = 'mailto:prakasamandco@yahoo.com?subject=Enquiry from ' + encodeURIComponent(name) + ' — ' + encodeURIComponent(service || 'General') + '&body=' + encodeURIComponent(body);
+}
+</script>
+</body>
+</html>
